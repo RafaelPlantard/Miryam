@@ -86,6 +86,12 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: mint run xcodegen generate
 
+      - name: Ensure pinned simulators
+        run: |
+          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max"
+          scripts/ci/ensure-simulator.sh watchOS 26.5 "Apple Watch Series 11 (46mm)"
+          scripts/ci/ensure-simulator.sh xrOS 26.5 "Apple Vision Pro"
+
       - name: Prepare unit test output directories
         run: mkdir -p TestResults/Unit TestReports/Unit Coverage/Unit
 
@@ -97,7 +103,9 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamAppUnitTests \
-            -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro Max' \
+            -destination 'platform=iOS Simulator,OS=26.5,name=iPhone 17 Pro Max' \
+            -testLanguage en \
+            -testRegion US \
             -resultBundlePath TestResults/Unit/MiryamAppUnitTests.xcresult \
             -enableCodeCoverage YES \
             2>&1 | mint run xcbeautify \
@@ -113,7 +121,9 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamWatchUnitTests \
-            -destination 'platform=watchOS Simulator,OS=latest,name=Apple Watch Series 11 (46mm)' \
+            -destination 'platform=watchOS Simulator,OS=26.5,name=Apple Watch Series 11 (46mm)' \
+            -testLanguage en \
+            -testRegion US \
             -resultBundlePath TestResults/Unit/MiryamWatchUnitTests.xcresult \
             -enableCodeCoverage YES \
             2>&1 | mint run xcbeautify \
@@ -129,7 +139,9 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamVisionUnitTests \
-            -destination 'platform=visionOS Simulator,OS=latest,name=Apple Vision Pro' \
+            -destination 'platform=visionOS Simulator,OS=26.5,name=Apple Vision Pro' \
+            -testLanguage en \
+            -testRegion US \
             -resultBundlePath TestResults/Unit/MiryamVisionUnitTests.xcresult \
             -enableCodeCoverage YES \
             2>&1 | mint run xcbeautify \
@@ -256,6 +268,11 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: mint run xcodegen generate
 
+      - name: Ensure pinned simulators
+        run: |
+          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max"
+          scripts/ci/ensure-simulator.sh tvOS 26.5 "Apple TV 4K (3rd generation)"
+
       - name: Verify snapshot references exist
         run: |
           COUNT=$(find Packages/MiryamUI/Tests/MiryamSnapshotTests/Snapshots/__Snapshots__ -name '*.png' | wc -l)
@@ -276,7 +293,9 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamSnapshotTests \
-            -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro Max' \
+            -destination 'platform=iOS Simulator,OS=26.5,name=iPhone 17 Pro Max' \
+            -testLanguage en \
+            -testRegion US \
             -resultBundlePath TestResults/Snapshots/MiryamSnapshotTests.xcresult \
             -enableCodeCoverage YES \
             2>&1 | mint run xcbeautify \
@@ -292,7 +311,9 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamTVSnapshotTests \
-            -destination 'platform=tvOS Simulator,OS=latest,name=Apple TV 4K (3rd generation)' \
+            -destination 'platform=tvOS Simulator,OS=26.5,name=Apple TV 4K (3rd generation)' \
+            -testLanguage en \
+            -testRegion US \
             -resultBundlePath TestResults/Snapshots/MiryamTVSnapshotTests.xcresult \
             -enableCodeCoverage YES \
             2>&1 | mint run xcbeautify \
@@ -382,6 +403,10 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: mint run xcodegen generate
 
+      - name: Ensure pinned simulators
+        run: |
+          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max"
+
       - name: Prepare accessibility output directories
         run: mkdir -p TestResults/Accessibility TestReports/Accessibility Coverage/Accessibility
 
@@ -393,7 +418,9 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamAccessibilityXCUITests \
-            -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro Max' \
+            -destination 'platform=iOS Simulator,OS=26.5,name=iPhone 17 Pro Max' \
+            -testLanguage en \
+            -testRegion US \
             -resultBundlePath TestResults/Accessibility/MiryamAccessibilityXCUITests.xcresult \
             -enableCodeCoverage YES \
             2>&1 | mint run xcbeautify \
@@ -473,6 +500,10 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: mint run xcodegen generate
 
+      - name: Ensure pinned simulators
+        run: |
+          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max"
+
       - name: Prepare UI smoke output directories
         run: mkdir -p TestResults/UI TestReports/UI Coverage/UI
 
@@ -484,7 +515,9 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamSmokeXCUITests \
-            -destination 'platform=iOS Simulator,OS=latest,name=iPhone 17 Pro Max' \
+            -destination 'platform=iOS Simulator,OS=26.5,name=iPhone 17 Pro Max' \
+            -testLanguage en \
+            -testRegion US \
             -resultBundlePath TestResults/UI/MiryamSmokeXCUITests.xcresult \
             -enableCodeCoverage YES \
             2>&1 | mint run xcbeautify \
