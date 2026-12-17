@@ -88,9 +88,9 @@ jobs:
 
       - name: Ensure pinned simulators
         run: |
-          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max"
-          scripts/ci/ensure-simulator.sh watchOS 26.5 "Apple Watch Series 11 (46mm)"
-          scripts/ci/ensure-simulator.sh xrOS 26.5 "Apple Vision Pro"
+          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max" IOS_SIMULATOR_ID
+          scripts/ci/ensure-simulator.sh watchOS 26.5 "Apple Watch Series 11 (46mm)" WATCHOS_SIMULATOR_ID
+          scripts/ci/ensure-simulator.sh xrOS 26.5 "Apple Vision Pro" VISIONOS_SIMULATOR_ID
 
       - name: Prepare unit test output directories
         run: mkdir -p TestResults/Unit TestReports/Unit Coverage/Unit
@@ -103,7 +103,7 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamAppUnitTests \
-            -destination 'platform=iOS Simulator,OS=26.5,name=iPhone 17 Pro Max' \
+            -destination "id=${IOS_SIMULATOR_ID}" \
             -testLanguage en \
             -testRegion US \
             -resultBundlePath TestResults/Unit/MiryamAppUnitTests.xcresult \
@@ -121,7 +121,7 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamWatchUnitTests \
-            -destination 'platform=watchOS Simulator,OS=26.5,name=Apple Watch Series 11 (46mm)' \
+            -destination "id=${WATCHOS_SIMULATOR_ID}" \
             -testLanguage en \
             -testRegion US \
             -resultBundlePath TestResults/Unit/MiryamWatchUnitTests.xcresult \
@@ -139,7 +139,7 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamVisionUnitTests \
-            -destination 'platform=visionOS Simulator,OS=26.5,name=Apple Vision Pro' \
+            -destination "id=${VISIONOS_SIMULATOR_ID}" \
             -testLanguage en \
             -testRegion US \
             -resultBundlePath TestResults/Unit/MiryamVisionUnitTests.xcresult \
@@ -270,8 +270,8 @@ jobs:
 
       - name: Ensure pinned simulators
         run: |
-          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max"
-          scripts/ci/ensure-simulator.sh tvOS 26.5 "Apple TV 4K (3rd generation)"
+          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max" IOS_SIMULATOR_ID
+          scripts/ci/ensure-simulator.sh tvOS 26.5 "Apple TV 4K (3rd generation)" TVOS_SIMULATOR_ID
 
       - name: Verify snapshot references exist
         run: |
@@ -293,7 +293,7 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamSnapshotTests \
-            -destination 'platform=iOS Simulator,OS=26.5,name=iPhone 17 Pro Max' \
+            -destination "id=${IOS_SIMULATOR_ID}" \
             -testLanguage en \
             -testRegion US \
             -resultBundlePath TestResults/Snapshots/MiryamSnapshotTests.xcresult \
@@ -311,7 +311,7 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamTVSnapshotTests \
-            -destination 'platform=tvOS Simulator,OS=26.5,name=Apple TV 4K (3rd generation)' \
+            -destination "id=${TVOS_SIMULATOR_ID}" \
             -testLanguage en \
             -testRegion US \
             -resultBundlePath TestResults/Snapshots/MiryamTVSnapshotTests.xcresult \
@@ -405,7 +405,7 @@ jobs:
 
       - name: Ensure pinned simulators
         run: |
-          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max"
+          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max" IOS_SIMULATOR_ID
 
       - name: Prepare accessibility output directories
         run: mkdir -p TestResults/Accessibility TestReports/Accessibility Coverage/Accessibility
@@ -418,7 +418,7 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamAccessibilityXCUITests \
-            -destination 'platform=iOS Simulator,OS=26.5,name=iPhone 17 Pro Max' \
+            -destination "id=${IOS_SIMULATOR_ID}" \
             -testLanguage en \
             -testRegion US \
             -resultBundlePath TestResults/Accessibility/MiryamAccessibilityXCUITests.xcresult \
@@ -502,7 +502,7 @@ jobs:
 
       - name: Ensure pinned simulators
         run: |
-          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max"
+          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max" IOS_SIMULATOR_ID
 
       - name: Prepare UI smoke output directories
         run: mkdir -p TestResults/UI TestReports/UI Coverage/UI
@@ -515,7 +515,7 @@ jobs:
           xcodebuild test \
             -project Miryam.xcodeproj \
             -scheme MiryamSmokeXCUITests \
-            -destination 'platform=iOS Simulator,OS=26.5,name=iPhone 17 Pro Max' \
+            -destination "id=${IOS_SIMULATOR_ID}" \
             -testLanguage en \
             -testRegion US \
             -resultBundlePath TestResults/UI/MiryamSmokeXCUITests.xcresult \
