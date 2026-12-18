@@ -55,6 +55,12 @@ else
   udid=$(xcrun simctl create "$device_name" "$device_type_id" "$runtime_id")
 fi
 
+# Boot now and wait until the device is fully up: a device that xcodebuild
+# boots on demand can refuse the first launch with 'Busy ("Application failed
+# preflight checks")' while SpringBoard is still starting.
+echo "→ Booting ${device_name}..." >&2
+xcrun simctl bootstatus "$udid" -b >&2
+
 if [ -n "${GITHUB_ENV:-}" ]; then
   echo "${env_var}=${udid}" >> "$GITHUB_ENV"
 fi
