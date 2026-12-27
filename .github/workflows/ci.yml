@@ -167,7 +167,7 @@ jobs:
               coverage_dir=$(dirname "$coverage_path")
               build_dir=$(dirname "$coverage_dir")
               profdata="${coverage_dir}/default.profdata"
-              test_binary="${build_dir}/${package}PackageTests.xctest/Contents/MacOS/${package}PackageTests"
+              test_binary="${build_dir}/${package}Tests.xctest/Contents/MacOS/${package}Tests"
 
               if [ -f "$profdata" ] && [ -f "$test_binary" ]; then
                 xcrun llvm-cov export \
@@ -176,10 +176,12 @@ jobs:
                   "$test_binary" \
                   > "Coverage/Unit/${package}.lcov"
               else
-                echo "::warning::Coverage artifacts missing for ${package} (profdata: $profdata, binary: $test_binary)"
+                echo "::error::Coverage artifacts missing for ${package} (profdata: $profdata, binary: $test_binary)"
+                exit 1
               fi
             else
-              echo "::warning::Coverage file not found for ${package} at ${coverage_path}"
+              echo "::error::Coverage file not found for ${package} at ${coverage_path}"
+              exit 1
             fi
           done
 
@@ -212,6 +214,9 @@ jobs:
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           files: Coverage/Unit/*.xml,Coverage/Unit/*.lcov
+          # The Xcode plugin reads every Miryam build on this shared Mac, other runners included.
+          plugins: noop
+          disable_search: true
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: RafaelPlantard/Miryam
           flags: unit-tests
@@ -339,6 +344,8 @@ jobs:
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           files: Coverage/Snapshots/*.xml
+          plugins: noop
+          disable_search: true
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: RafaelPlantard/Miryam
           flags: snapshot-tests
@@ -444,6 +451,8 @@ jobs:
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           files: Coverage/Accessibility/MiryamAccessibilityXCUITests.xml
+          plugins: noop
+          disable_search: true
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: RafaelPlantard/Miryam
           flags: accessibility-tests
@@ -541,6 +550,8 @@ jobs:
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           files: Coverage/UI/MiryamSmokeXCUITests.xml
+          plugins: noop
+          disable_search: true
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: RafaelPlantard/Miryam
           flags: ui-smoke-tests
