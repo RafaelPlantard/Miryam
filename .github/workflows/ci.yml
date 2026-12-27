@@ -244,6 +244,10 @@ jobs:
             TestReports/Unit
             Coverage/Unit
 
+      - name: Shut down this runner's simulators
+        if: always()
+        run: scripts/ci/shutdown-simulators.sh
+
   snapshot-tests:
     name: Snapshot Tests
     needs: unit-tests
@@ -381,6 +385,10 @@ jobs:
             TestReports/Snapshots
             Coverage/Snapshots
 
+      - name: Shut down this runner's simulators
+        if: always()
+        run: scripts/ci/shutdown-simulators.sh
+
   accessibility-tests:
     name: Accessibility Tests
     needs: snapshot-tests
@@ -480,6 +488,10 @@ jobs:
             TestReports/Accessibility
             Coverage/Accessibility
 
+      - name: Shut down this runner's simulators
+        if: always()
+        run: scripts/ci/shutdown-simulators.sh
+
   ui-smoke-tests:
     name: UI Smoke Tests
     needs: accessibility-tests
@@ -578,6 +590,10 @@ jobs:
             TestResults/UI
             TestReports/UI
             Coverage/UI
+
+      - name: Shut down this runner's simulators
+        if: always()
+        run: scripts/ci/shutdown-simulators.sh
 
   update-coverage-badge:
     name: Update Coverage Badge
