@@ -34,7 +34,13 @@ struct SongsViewTVSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.tvConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.tvConfig,
+                drawHierarchyInKeyWindow: true,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.tvTraits
+            ),
             named: "songsEmptyTVLightV2",
             record: false
         )
@@ -57,7 +63,13 @@ struct SongsViewTVSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.tvConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.tvConfig,
+                drawHierarchyInKeyWindow: true,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.tvTraits
+            ),
             named: "songsEmptyTVDarkV2",
             record: false
         )
@@ -82,7 +94,13 @@ struct SongsViewTVSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.tvConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.tvConfig,
+                drawHierarchyInKeyWindow: true,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.tvTraits
+            ),
             named: "songsWithResultsTVLightV2",
             record: false
         )
@@ -107,7 +125,13 @@ struct SongsViewTVSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.tvConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.tvConfig,
+                drawHierarchyInKeyWindow: true,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.tvTraits
+            ),
             named: "songsWithResultsTVDarkV2",
             record: false
         )
