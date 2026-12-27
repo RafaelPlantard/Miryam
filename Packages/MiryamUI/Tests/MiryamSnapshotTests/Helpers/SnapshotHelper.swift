@@ -116,6 +116,11 @@ enum SnapshotHelper {
         let rootView = AnyView(wrap(view, presentation: presentation, canvasSize: canvasSize))
         let controller = UIHostingController(rootView: rootView)
         controller.overrideUserInterfaceStyle = interfaceStyle
+        #if os(tvOS)
+            // The focus engine picks an element a moment after the view enters the window, so a
+            // slow run would show it highlighted. Nothing can take focus without interaction.
+            controller.view.isUserInteractionEnabled = false
+        #endif
         if let canvasSize {
             controller.view.bounds = CGRect(origin: .zero, size: canvasSize)
             controller.preferredContentSize = canvasSize
