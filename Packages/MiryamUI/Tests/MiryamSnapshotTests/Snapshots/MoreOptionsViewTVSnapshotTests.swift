@@ -17,6 +17,7 @@ struct MoreOptionsViewTVSnapshotTests {
         let song = TestData.makeSong()
         let view = MoreOptionsView(song: song, onViewAlbum: {})
             .environment(router)
+            .background(Color._miryamBackground) // the sheet material needs a backdrop
 
         let controller = SnapshotHelper.hostingController(
             for: view,
@@ -24,7 +25,13 @@ struct MoreOptionsViewTVSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.tvConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.tvConfig,
+                drawHierarchyInKeyWindow: true,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.tvTraits
+            ),
             record: false
         )
     }
@@ -35,6 +42,7 @@ struct MoreOptionsViewTVSnapshotTests {
         let song = TestData.makeSong()
         let view = MoreOptionsView(song: song, onViewAlbum: {})
             .environment(router)
+            .background(Color._miryamBackground) // the sheet material needs a backdrop
 
         let controller = SnapshotHelper.hostingController(
             for: view,
@@ -42,7 +50,13 @@ struct MoreOptionsViewTVSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.tvConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.tvConfig,
+                drawHierarchyInKeyWindow: true,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.tvTraits
+            ),
             record: false
         )
     }

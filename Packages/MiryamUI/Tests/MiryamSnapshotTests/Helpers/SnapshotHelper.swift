@@ -1,6 +1,7 @@
 #if os(iOS) || os(tvOS)
 @_spi(Internals) import SnapshotTesting
 import Foundation
+import MiryamUI
 import SwiftUI
 import UIKit
 
@@ -23,6 +24,21 @@ enum SnapshotHelper {
 #else
     static let tvConfig = ViewImageConfig(size: CGSize(width: 1_920, height: 1_080))
 #endif
+    /// Traits pinned so that references do not depend on the simulator running the tests:
+    /// an iPhone would render iPad views @3x and with its own size classes, which also
+    /// change with its orientation.
+    static let padTraits = UITraitCollection { traits in
+        traits.displayScale = 2
+        traits.displayGamut = .SRGB
+        traits.userInterfaceIdiom = .pad
+        traits.horizontalSizeClass = .regular
+        traits.verticalSizeClass = .regular
+    }
+
+    static let tvTraits = UITraitCollection { traits in
+        traits.displayScale = 1
+        traits.displayGamut = .SRGB
+    }
     static let watchSize = CGSize(width: 198, height: 242)
     static let carPlaySize = CGSize(width: 1_280, height: 720)
 
@@ -54,6 +70,41 @@ enum SnapshotHelper {
         }
     }()
 
+    private static var isHostPrepared = false
+
+    /// Removes state the host app and the simulator would otherwise leak into snapshots.
+    private static func prepareHost() {
+        guard !isHostPrepared else { return }
+        isHostPrepared = true
+
+        // The host app registers the fonts asynchronously, so tests could run before it.
+        FontRegistration.registerFonts()
+
+        #if os(iOS)
+            // UI tests may leave the simulator in landscape, which changes safe areas.
+            guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else { return }
+            scene.requestGeometryUpdate(.iOS(interfaceOrientations: .portrait))
+            let deadline = Date(timeIntervalSinceNow: 5)
+            while !scene.effectiveGeometry.interfaceOrientation.isPortrait, Date() < deadline {
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
+            }
+        #endif
+    }
+
+    /// Lays the controller out in a window and lets SwiftUI apply the preferences it only
+    /// resolves after the first pass. Without this, a navigation bar hidden with
+    /// `toolbar(.hidden)` still takes up space in the snapshot.
+    private static func settle(_ controller: UIViewController) {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = controller
+        window.isHidden = false
+        window.layoutIfNeeded()
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+        window.layoutIfNeeded()
+        window.isHidden = true
+        window.rootViewController = nil
+    }
+
     /// Wraps a SwiftUI view in a UIHostingController configured for snapshot testing.
     static func hostingController<V: View>(
         for view: V,
@@ -61,6 +112,7 @@ enum SnapshotHelper {
         presentation: Presentation = .fullScreen,
         canvasSize: CGSize? = nil
     ) -> UIHostingController<AnyView> {
+        prepareHost()
         let rootView = AnyView(wrap(view, presentation: presentation, canvasSize: canvasSize))
         let controller = UIHostingController(rootView: rootView)
         controller.overrideUserInterfaceStyle = interfaceStyle
@@ -138,14 +190,12 @@ enum SnapshotHelper {
             .appendingPathComponent(fileName)
             .path
 
-        // Environment variable overrides the caller-supplied record parameter.
-        let effectiveRecord = Self.environmentRecordMode ?? record
-
         let failure = verifySnapshot(
             of: try value(),
             as: snapshotting,
             named: name,
-            record: effectiveRecord,
+            // Environment variable overrides the caller-supplied record parameter.
+            record: Self.environmentRecordMode ?? record,
             snapshotDirectory: snapshotDir,
             timeout: timeout,
             fileID: fileID,
@@ -155,7 +205,10 @@ enum SnapshotHelper {
             column: column
         )
         guard let message = failure else { return }
-        if let effectiveRecord, effectiveRecord != .never {
+        // Only an explicit SNAPSHOT_RECORD run may ignore the message. The caller's
+        // `record: false` must not: it means `.missing`, not `.never`, so ignoring
+        // every other mode here would hide real mismatches.
+        if let recordMode = Self.environmentRecordMode, recordMode != .never {
             return
         }
         recordIssue(
@@ -223,6 +276,8 @@ enum SnapshotHelper {
             )
             return
         }
+
+        settle(controller)
 
         performSnapshot(
             of: controller,

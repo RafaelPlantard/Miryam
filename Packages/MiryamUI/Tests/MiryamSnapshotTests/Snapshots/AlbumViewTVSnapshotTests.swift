@@ -39,7 +39,13 @@ struct AlbumViewTVSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.tvConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.tvConfig,
+                drawHierarchyInKeyWindow: true,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.tvTraits
+            ),
             record: false
         )
     }
@@ -61,7 +67,13 @@ struct AlbumViewTVSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.tvConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.tvConfig,
+                drawHierarchyInKeyWindow: true,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.tvTraits
+            ),
             record: false
         )
     }

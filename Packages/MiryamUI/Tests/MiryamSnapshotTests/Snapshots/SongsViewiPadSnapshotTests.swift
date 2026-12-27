@@ -34,7 +34,12 @@ struct SongsViewiPadSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.padPortraitConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.padPortraitConfig,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.padTraits
+            ),
             record: false
         )
     }
@@ -56,7 +61,12 @@ struct SongsViewiPadSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.padPortraitConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.padPortraitConfig,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.padTraits
+            ),
             record: false
         )
     }
@@ -80,7 +90,12 @@ struct SongsViewiPadSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.padPortraitConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.padPortraitConfig,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.padTraits
+            ),
             record: false
         )
     }
@@ -104,7 +119,12 @@ struct SongsViewiPadSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.padPortraitConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.padPortraitConfig,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.padTraits
+            ),
             record: false
         )
     }
@@ -128,7 +148,12 @@ struct SongsViewiPadSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.padLandscapeConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.padLandscapeConfig,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.padTraits
+            ),
             record: false
         )
     }
@@ -152,7 +177,12 @@ struct SongsViewiPadSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.padLandscapeConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.padLandscapeConfig,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.padTraits
+            ),
             record: false
         )
     }
@@ -174,7 +204,12 @@ struct SongsViewiPadSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.padLandscapeConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.padLandscapeConfig,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.padTraits
+            ),
             record: false
         )
     }
@@ -196,7 +231,12 @@ struct SongsViewiPadSnapshotTests {
         )
         SnapshotHelper.assertSnapshot(
             of: controller,
-            as: .image(on: SnapshotHelper.padLandscapeConfig, precision: 0.995, perceptualPrecision: 0.98),
+            as: .image(
+                on: SnapshotHelper.padLandscapeConfig,
+                precision: 0.995,
+                perceptualPrecision: 0.98,
+                traits: SnapshotHelper.padTraits
+            ),
             record: false
         )
     }
