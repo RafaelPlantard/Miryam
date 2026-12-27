@@ -26,10 +26,14 @@ platform :ios do
 
   desc "Run all tests"
   lane :test do
+    # Lanes run from ./fastlane. "iOS 27.3 iPhone 18 Pro Max" -> "iPhone 18 Pro Max (27.3)"
+    ios_simulator = File.foreach("../scripts/ci/simulators.conf").find { |line| line.start_with?("iOS ") }
+    _, version, device = ios_simulator.strip.split(" ", 3)
+
     run_tests(
       project: PROJECT,
       scheme: SCHEME,
-      devices: ["iPhone 16 Pro"],
+      devices: ["#{device} (#{version})"],
       clean: true,
       code_coverage: true,
       output_directory: "fastlane/test_output"

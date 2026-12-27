@@ -88,9 +88,9 @@ jobs:
 
       - name: Ensure pinned simulators
         run: |
-          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max" IOS_SIMULATOR_ID
-          scripts/ci/ensure-simulator.sh watchOS 26.5 "Apple Watch Series 11 (46mm)" WATCHOS_SIMULATOR_ID
-          scripts/ci/ensure-simulator.sh xrOS 26.5 "Apple Vision Pro" VISIONOS_SIMULATOR_ID
+          scripts/ci/ensure-simulator.sh iOS IOS_SIMULATOR_ID
+          scripts/ci/ensure-simulator.sh watchOS WATCHOS_SIMULATOR_ID
+          scripts/ci/ensure-simulator.sh visionOS VISIONOS_SIMULATOR_ID
 
       - name: Prepare unit test output directories
         run: mkdir -p TestResults/Unit TestReports/Unit Coverage/Unit
@@ -270,8 +270,8 @@ jobs:
 
       - name: Ensure pinned simulators
         run: |
-          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max" IOS_SIMULATOR_ID
-          scripts/ci/ensure-simulator.sh tvOS 26.5 "Apple TV 4K (3rd generation)" TVOS_SIMULATOR_ID
+          scripts/ci/ensure-simulator.sh iOS IOS_SIMULATOR_ID
+          scripts/ci/ensure-simulator.sh tvOS TVOS_SIMULATOR_ID
 
       - name: Verify snapshot references exist
         run: |
@@ -405,7 +405,7 @@ jobs:
 
       - name: Ensure pinned simulators
         run: |
-          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max" IOS_SIMULATOR_ID
+          scripts/ci/ensure-simulator.sh iOS IOS_SIMULATOR_ID
 
       - name: Prepare accessibility output directories
         run: mkdir -p TestResults/Accessibility TestReports/Accessibility Coverage/Accessibility
@@ -502,7 +502,7 @@ jobs:
 
       - name: Ensure pinned simulators
         run: |
-          scripts/ci/ensure-simulator.sh iOS 26.5 "iPhone 17 Pro Max" IOS_SIMULATOR_ID
+          scripts/ci/ensure-simulator.sh iOS IOS_SIMULATOR_ID
 
       - name: Prepare UI smoke output directories
         run: mkdir -p TestResults/UI TestReports/UI Coverage/UI

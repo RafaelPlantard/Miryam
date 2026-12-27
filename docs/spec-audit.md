@@ -43,7 +43,7 @@ Bonus platform work on watchOS, tvOS, visionOS, and CarPlay is additive — it d
 just lint
 swift test --package-path Packages/MiryamFeatures
 swift test --package-path Packages/MiryamPersistence
-xcodebuild test -project Miryam.xcodeproj -scheme MiryamSmokeXCUITests -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max'
+just test-ui-smoke
 ```
 
 These commands validate the core guarantees: clean formatting/lint, search/offline-first behavior, persistence behavior, and end-to-end iOS navigation through the required flow.

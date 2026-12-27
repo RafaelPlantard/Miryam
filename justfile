@@ -45,17 +45,17 @@ test-unit:
 	set -o pipefail; xcodebuild test \
 		-project Miryam.xcodeproj \
 		-scheme MiryamAppUnitTests \
-		-destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \
+		-destination "id=$(scripts/ci/ensure-simulator.sh iOS)" \
 		| mint run xcbeautify
 	set -o pipefail; xcodebuild test \
 		-project Miryam.xcodeproj \
 		-scheme MiryamWatchUnitTests \
-		-destination 'platform=watchOS Simulator,OS=latest,name=Apple Watch Series 11 (46mm)' \
+		-destination "id=$(scripts/ci/ensure-simulator.sh watchOS)" \
 		| mint run xcbeautify
 	set -o pipefail; xcodebuild test \
 		-project Miryam.xcodeproj \
 		-scheme MiryamVisionUnitTests \
-		-destination 'platform=visionOS Simulator,OS=latest,name=Apple Vision Pro' \
+		-destination "id=$(scripts/ci/ensure-simulator.sh visionOS)" \
 		| mint run xcbeautify
 	set -o pipefail; swift test --package-path Packages/MiryamCore | mint run xcbeautify
 	set -o pipefail; swift test --package-path Packages/MiryamNetworking | mint run xcbeautify
@@ -68,12 +68,14 @@ test-snapshots:
 	set -o pipefail; xcodebuild test \
 		-project Miryam.xcodeproj \
 		-scheme MiryamSnapshotTests \
-		-destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \
+		-destination "id=$(scripts/ci/ensure-simulator.sh iOS)" \
+		-testLanguage en -testRegion US \
 		| mint run xcbeautify
 	set -o pipefail; xcodebuild test \
 		-project Miryam.xcodeproj \
 		-scheme MiryamTVSnapshotTests \
-		-destination 'platform=tvOS Simulator,name=Apple TV' \
+		-destination "id=$(scripts/ci/ensure-simulator.sh tvOS)" \
+		-testLanguage en -testRegion US \
 		| mint run xcbeautify
 
 # Run runtime accessibility audits
@@ -81,7 +83,7 @@ test-a11y:
 	set -o pipefail; xcodebuild test \
 		-project Miryam.xcodeproj \
 		-scheme MiryamAccessibilityXCUITests \
-		-destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \
+		-destination "id=$(scripts/ci/ensure-simulator.sh iOS)" \
 		| mint run xcbeautify
 
 # Run minimal end-to-end XCUITest coverage
@@ -89,7 +91,7 @@ test-ui-smoke:
 	set -o pipefail; xcodebuild test \
 		-project Miryam.xcodeproj \
 		-scheme MiryamSmokeXCUITests \
-		-destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \
+		-destination "id=$(scripts/ci/ensure-simulator.sh iOS)" \
 		| mint run xcbeautify
 
 # Lint Swift code
@@ -107,13 +109,15 @@ snapshot-update:
 	set -o pipefail; xcodebuild test \
 		-project Miryam.xcodeproj \
 		-scheme MiryamSnapshotTests \
-		-destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \
+		-destination "id=$(scripts/ci/ensure-simulator.sh iOS)" \
+		-testLanguage en -testRegion US \
 		SNAPSHOT_RECORD=all \
 		| mint run xcbeautify
 	set -o pipefail; xcodebuild test \
 		-project Miryam.xcodeproj \
 		-scheme MiryamTVSnapshotTests \
-		-destination 'platform=tvOS Simulator,name=Apple TV' \
+		-destination "id=$(scripts/ci/ensure-simulator.sh tvOS)" \
+		-testLanguage en -testRegion US \
 		SNAPSHOT_RECORD=all \
 		| mint run xcbeautify
 
