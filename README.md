@@ -26,7 +26,7 @@ just bootstrap          # installs everything else, generates project, opens Xco
 
 `bootstrap` auto-detects and installs missing tools (rbenv, Mint, Ruby, SwiftLint, SwiftFormat, XcodeGen) — just confirm with Enter.
 
-Validated on Xcode 26.4, using the simulator set bundled with that toolchain for local checks and CI.
+Validated on Xcode 27.3. Local checks and CI share the simulators pinned in [`scripts/ci/simulators.conf`](scripts/ci/simulators.conf); install a missing runtime with `xcodebuild -downloadPlatform <platform>`.
 
 ## Tour
 
@@ -128,7 +128,7 @@ graph TD
 | Category         | Technology                                     |
 | ---------------- | ---------------------------------------------- |
 | Language         | Swift 6 (strict concurrency)                   |
-| IDE              | Xcode 26.4                                     |
+| IDE              | Xcode 27.3                                     |
 | UI               | SwiftUI                                        |
 | Architecture     | MVVM (enforced by SPM package graph)           |
 | State            | `@Observable`, `@MainActor` ViewModels, actors |

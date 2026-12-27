@@ -6,7 +6,7 @@ final class MiryamAccessibilityXCUITests: XCTestCase {
     /// Wait budget for any single UI element existence check.
     ///
     /// Sized for a cold simulator: on CI the sim is warm across jobs (unit →
-    /// snapshot → accessibility all share the same iPhone 17 Pro Max), so the
+    /// snapshot → accessibility all share the same iPhone simulator), so the
     /// first test's app launch and first NavigationStack push are instant.
     /// Locally the first test (`testAlbumAccessibilityAudit`, alphabetically)
     /// lands on a cold dyld / SwiftUI JIT / AVAudioSession path and the 5s
